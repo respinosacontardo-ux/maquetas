@@ -1,0 +1,6 @@
+const G="#0d3b2e",O="#e8642c",C="#f4ecdf";let uid=0;
+const sun=(sol,linea)=>{const id=++uid;return `<defs><mask id="m${id}"><rect width="64" height="64" fill="#fff"/><rect x="0" y="34" width="64" height="3.2" fill="#000"/><rect x="0" y="41" width="64" height="3.8" fill="#000"/><rect x="0" y="48.5" width="64" height="12" fill="#000"/></mask></defs><circle cx="32" cy="30" r="24" fill="${sol}" mask="url(#m${id})"/><line x1="2" y1="30" x2="62" y2="30" stroke="${linea}" stroke-width="2.4"/>`};
+const x={f:"400 .92em 'Archivo Black',sans-serif",sz:.66,dy:.02,ac:-.26};
+const word=(t,a)=>`<span class="w" style="font:${x.f};color:${t};letter-spacing:-.01em">Tr<span class="o" style="width:${x.sz}em;margin:0 .03em;vertical-align:${-x.dy}em"><svg class="ac" viewBox="0 0 40 14" style="top:${x.ac}em;width:${x.sz*.5}em;height:${x.sz*.2}em"><path d="M24 0 L36 0 L22 14 L14 14 Z" fill="${t}"/></svg><svg viewBox="0 0 64 64" style="width:${x.sz}em;height:${x.sz}em">${sun(a,t)}</svg></span>pico</span>`;
+const lock=(t,a)=>`<div class="lk">${word(t,a)}<span class="s" style="color:${t}">IMPORTADOS</span></div>`;
+const icon=()=>`<svg viewBox="0 -14 64 78"><path d="M38 -12 L50 -12 L36 2 L28 2 Z" fill="${C}"/>${sun(O,C)}</svg>`;

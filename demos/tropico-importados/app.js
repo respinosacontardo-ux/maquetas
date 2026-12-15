@@ -268,7 +268,7 @@
   var RES = [
     ["Camila R.", "Nueva Córdoba", "milano", "Los elegí por las fotos y llegaron exactamente iguales. El estuche es hermoso, parece de óptica cara.", "hace 3 días"],
     ["Martín G.", "Rosario", "cannes", "Antes de comprar me mandaron un video por WhatsApp. Los Cannes dorados no me los saco más.", "hace 1 semana"],
-    ["Lucía P.", "Neuquén", "riviera", "Llegaron en tres días, impecables. Me probé tres modelos con la selfie hasta decidirme.", "hace 2 semanas"],
+    ["Lucía P.", "Neuquén", "riviera", "Llegaron en tres días, impecables. Pedí fotos de tres modelos hasta decidirme.", "hace 2 semanas"],
     ["Agustina M.", "Villa Carlos Paz", "capri", "Súper livianos y el cristal rosado es divino. Ya le encargué otros a mi hermana.", "hace 5 días"],
     ["Joaquín F.", "CABA", "ibiza", "Muy buena atención. Pregunté de todo y me respondieron al toque. Los uso para manejar.", "hace 4 días"],
     ["Sofía L.", "Mendoza", "positano", "La forma hexagonal me encantó. Vinieron con su estuche y bien protegidos en la caja.", "hace 3 semanas"],
@@ -309,7 +309,7 @@
   var FAQ = [
     ["¿Vienen con estuche?", "Sí, todos los modelos vienen con su estuche, sin costo extra. Lo podés ver en las fotos de cada modelo.", ["estuche", "funda", "caja", "incluye", "trae", "viene"]],
     ["¿Qué significa UV400 y categoría 3?", "UV400 quiere decir que el cristal bloquea el 100 % de los rayos UVA y UVB. Categoría 3 es cuánto oscurece: deja pasar entre 8 y 18 % de la luz, lo recomendado para sol fuerte de verano.", ["uv", "400", "categoria", "categoría", "protec", "rayos", "ojos"]],
-    ["¿Cómo sé si me quedan bien?", "Mirá las fotos de cada modelo, probátelos con tu selfie en el probador o hacé la guía \"Tu lente ideal\". Si tenés dudas, escribinos por WhatsApp y te mandamos más fotos o un video.", ["tamaño", "medida", "talle", "queda", "grande", "chico", "cara"]],
+    ["¿Cómo sé si me quedan bien?", "Mirá las fotos de cada modelo o hacé la guía \"Tu lente ideal\". Si tenés dudas, escribinos por WhatsApp y te mandamos más fotos o un video.", ["tamaño", "medida", "talle", "queda", "grande", "chico", "cara"]],
     ["¿Hacen envíos a todo el país?", "Sí. Despachamos en 24 h hábiles con seguimiento: en Córdoba llega en 24 a 48 h y al resto del país en 3 a 6 días hábiles. Gratis desde " + ars(P.envioGratisDesde) + ".", ["envio", "envío", "mandan", "llega", "demora", "tarda", "correo", "provincia"]],
     ["¿Cómo pago?", "Con tarjeta de crédito en " + P.cuotasSinInteres + " cuotas sin interés, débito, Mercado Pago o transferencia con " + Math.round(P.descTransferencia * 100) + " % de descuento. Te pasamos el link de pago por WhatsApp.", ["pago", "pagar", "cuota", "tarjeta", "transfer", "mercado", "descuento", "efectivo"]],
     ["¿Tienen garantía?", "Sí, todos tienen " + P.garantiaMeses + " meses de garantía en bisagras y armazón. Si tenés cualquier problema con tu par, escribinos por WhatsApp y lo resolvemos.", ["garant", "rompe", "roto", "falla", "cambio", "cambiar"]],
@@ -401,7 +401,7 @@
       '<div class="picks">' + r.map(function (p) {
         return '<div class="pick"><img src="' + img(p.fotos[0]) + '" alt="Lentes ' + esc(p.nombre) + '"><b>' + esc(p.nombre) + "</b><p>" + ars(p.precio) + ' · con estuche</p><button type="button" data-ver="' + p.id + '">Ver fotos</button></div>';
       }).join("") + "</div>" +
-      '<p class="note">Recomendación orientativa según la forma de la cara y el uso. Cada cara es única: probalos con tu selfie o consultanos por WhatsApp antes de comprar.</p>' +
+      '<p class="note">Recomendación orientativa según la forma de la cara y el uso. Cada cara es única: mirá bien las fotos o consultanos por WhatsApp antes de comprar.</p>' +
       '<div class="tool-nav"><button type="button" class="btn btn-o" data-reini>Empezar de nuevo</button><a class="btn btn-p" target="_blank" rel="noopener" href="' + wa("Hola Trópico! Soy " + S.nombre + ". Hice la guía en la web: cara " + S.cara + ", estilo " + S.estilo + ", uso: " + S.uso + ". Me recomendaron los " + r.map(function (p) { return p.nombre; }).join(" y ") + ". ¿Tienen stock?") + '">Pedirlos por WhatsApp</a></div>';
   }
   function enlazarTool() {
@@ -486,7 +486,7 @@
     return "Sos la asistente virtual de " + N.nombre + ", tienda online de lentes de sol con base en " + N.ciudad + ", Argentina. Hablás en español rioplatense con voseo, cálida, con buen gusto y breve (máximo 3 oraciones). " +
       N.horario + ". " + N.extra + ".\nModelos (precios en pesos):\n" + PROD.map(function (p) { return "- " + p.nombre + " (" + FORMAS[p.forma] + "): " + p.detalle + " " + ars(p.precio) + ". Color: " + colorDe(p) + ". Viene con estuche. Ideal para caras: " + p.caras.join(", ") + "."; }).join("\n") +
       "\nPagos: " + P.cuotasSinInteres + " cuotas sin interés, " + Math.round(P.descTransferencia * 100) + " % off por transferencia. Envío gratis desde " + ars(P.envioGratisDesde) + ". Garantía de " + P.garantiaMeses + " meses. No ofrezcas cambios ni devoluciones con plazo: si preguntan, que lo consulten por WhatsApp. Todos UV400 y todos vienen con su estuche.\nPreguntas frecuentes:\n" + FAQ.map(function (f) { return "- " + f[0] + " " + f[1]; }).join("\n") +
-      "\nNo hables de marcas ni de su procedencia: si preguntan, invitá a consultarlo por WhatsApp. Nunca inventes modelos, colores, precios ni stock que no estén acá. Para elegir, invitá a la guía \"Tu lente ideal\" o al probador con selfie; para comprar, a escribir por WhatsApp.";
+      "\nNo hables de marcas ni de su procedencia: si preguntan, invitá a consultarlo por WhatsApp. Nunca inventes modelos, colores, precios ni stock que no estén acá. Para elegir, invitá a la guía \"Tu lente ideal\"; para comprar, a escribir por WhatsApp.";
   }
   function preguntar(q) {
     q = q.trim(); if (!q) return;
@@ -528,9 +528,21 @@
   });
   arranco = true;
   /* Órbita: el anillo gira 360° mientras la sección queda fija */
-  var og = { g: 0 };
-  gsap.to(og, { g: 360, ease: "none", onUpdate: function () { orbitar(og.g); }, scrollTrigger: { trigger: ".orbit-sec", start: "top top", end: "bottom bottom", scrub: .6 } });
-  gsap.from(".orbit", { scale: .7, opacity: 0, rotateX: 30, ease: "power2.out", scrollTrigger: { trigger: ".orbit-sec", start: "top 80%", end: "top top", scrub: true } });
+  /* Vidriera: el anillo gira solo; la página se desplaza normal */
+  (function () {
+    var g = 0, t0 = 0, visible = false, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, pausa = false;
+    var sec = $(".orbit-sec");
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(sec);
+    ring.addEventListener("pointerenter", function () { pausa = true; });
+    ring.addEventListener("pointerleave", function () { pausa = false; });
+    function tick(t) {
+      var dt = t0 ? Math.min(t - t0, 50) : 0; t0 = t;
+      if (visible && !quieto && !pausa && !document.hidden) { g = (g + dt * .012) % 360; orbitar(g); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  gsap.from(".orbit", { scale: .8, opacity: 0, rotateX: 20, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".orbit-sec", start: "top 75%" } });
   gsap.from(".orbit-head > *", { opacity: 0, y: 30, stagger: .1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".orbit-sec", start: "top 60%" } });
   /* Campaña: cada foto entra girando en 3D y la imagen se desplaza por dentro */
   $$(".cf").forEach(function (f, i) {

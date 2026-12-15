@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono&family=Inter:wght@400;500&display=swap');
+*{margin:0;box-sizing:border-box}html,body{overflow:hidden}
+body{background:#0d3b2e;color:#f4ecdf;font-family:Inter,sans-serif}
+.lk{display:grid;justify-items:center;line-height:1}
+.w{white-space:nowrap}.o{position:relative;display:inline-block}.o svg{display:block}
+.o .ac{position:absolute;left:62%;transform:translateX(-50%)}
+.s{font:400 .215em/1 "JetBrains Mono",monospace;letter-spacing:.42em;margin-right:-.42em;opacity:.85;margin-top:.45em}
