@@ -60,6 +60,8 @@ header{background:var(--g);color:var(--c);padding:28px 0 26px}
 .tag{position:absolute;left:10px;top:10px;background:var(--g);color:var(--c);font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;padding:6px 8px;border-radius:6px;text-transform:uppercase}
 .info{padding:12px 14px 15px;display:grid;gap:3px}
 .nm{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.br{font-weight:500;color:var(--o)}
+.bd{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
 .mt{font-size:12.5px;color:var(--mu)}
 .pr{font:600 16px Inter;color:var(--g);margin-top:5px;letter-spacing:-.01em}
 
@@ -117,7 +119,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     </div>
     <div class="intro">
       <h1>Colección verano 2027. <em>Elegí el tuyo.</em></h1>
-      <div class="perks"><span>📍 General Paz, Córdoba</span><span>🚚 Envíos a todo el país</span><span>💳 Pagás cuando los tenés</span></div>
+      <div class="perks"><span>📍 General Paz, Córdoba</span><span>🚚 Envíos a todo el país</span><span>🕶️ Cada par con su estuche</span></div>
     </div>
   </div>
 </header>
@@ -135,7 +137,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     <div class="steps">
       <div class="st"><b>01</b><h3>Elegí el modelo</h3><p>Tocá cualquier lente para ver todas sus fotos y detalles.</p></div>
       <div class="st"><b>02</b><h3>Escribinos por WhatsApp</h3><p>Te confirmamos el stock al toque. Si estás en Córdoba, podés venir a verlos a Barrio General Paz.</p></div>
-      <div class="st"><b>03</b><h3>Pagás cuando los tenés</h3><p>No hace falta transferir antes: pagás con el lente en la mano. Enviamos a todo el país.</p></div>
+      <div class="st"><b>03</b><h3>Recibilos</h3><p>Coordinamos la entrega en Córdoba o te los enviamos a todo el país, con su estuche.</p></div>
     </div>
   </div>
 </section>
@@ -158,7 +160,6 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
       <p id="vDt"></p>
       <div class="list">
         <div><i>✓</i><span>Viene con su estuche.</span></div>
-        <div><i>✓</i><span>Pagás cuando lo tenés en la mano, sin transferir antes.</span></div>
         <div><i>✓</i><span>Podés verlo en Barrio General Paz o te lo enviamos a todo el país.</span></div>
       </div>
       <a class="cta" id="vWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Lo quiero</a>
@@ -171,18 +172,18 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   /* ====== Datos del catálogo: cambiá acá precios, nombres o etiquetas ====== */
   var WA = "5493516069281";
   var LENTES = [
-    {id:"cannes",  n:"Cannes",  f:"0912", p:58900, t:"Más vendido", e:"cuadrado",   m:"Metal dorado · cristal gris", d:"Cuadrado de metal dorado con aro negro y patillas acanaladas. Cristal gris oscuro."},
-    {id:"milano",  n:"Milano",  f:"0921", p:56900, t:"Doble puente", e:"aviador",   m:"Metal dorado · cristal degradé", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal degradé gris."},
-    {id:"positano",n:"Positano",f:"0895", p:56900, t:"Nuevo",       e:"geometrico", m:"Metal dorado · cristal azul-ámbar", d:"Octogonal de metal dorado con patillas color marfil. Cristal azul que baja a ámbar."},
-    {id:"siena",   n:"Siena",   f:"0923", p:54900, t:"",            e:"aviador",    m:"Carey y metal · cristal marrón", d:"Doble puente con frente de carey rosado y metal dorado. Cristal marrón degradé."},
-    {id:"marbella",n:"Marbella",f:"0918", p:54900, t:"Metal",       e:"rectangular",m:"Metal plateado · cristal gris", d:"Rectangular de metal plateado con barra superior. Cristal gris liso, sobrio y elegante."},
-    {id:"mykonos", n:"Mykonos", f:"0885", p:52900, t:"Sin aro",     e:"geometrico", m:"Sin aro · cristal azul degradé", d:"Cristal al aire en azul degradé, sin aro, con patillas negras anchas y detalle plateado."},
-    {id:"amalfi",  n:"Amalfi",  f:"0898", p:52900, t:"",            e:"redondo",    m:"Acetato chocolate · cristal marrón", d:"Ovalado de acetato chocolate con puente dorado. Cristal marrón degradé."},
-    {id:"riviera", n:"Riviera", f:"0887", p:52900, t:"Oversize",    e:"cuadrado",   m:"Acetato negro · cristal degradé", d:"Cuadrado grande de acetato negro con puente plano. Cubre bien del sol y del viento."},
-    {id:"capri",   n:"Capri",   f:"0902", p:49900, t:"",            e:"redondo",    m:"Metal dorado · cristal rosado", d:"Redondo de metal dorado con patillas nude. Cristal rosado degradé, delicado."},
-    {id:"monaco",  n:"Mónaco",  f:"0907", p:49900, t:"",            e:"cuadrado",   m:"Acetato negro · cristal degradé", d:"Oversize de acetato negro con borde dorado y detalle metálico en la patilla."},
-    {id:"ibiza",   n:"Ibiza",   f:"0891", p:49900, t:"Máscara",     e:"rectangular",m:"Acetato negro mate · cristal único", d:"Cristal único tipo máscara, en acetato negro mate. Mucha presencia, estilo deportivo."},
-    {id:"tulum",   n:"Tulum",   f:"0916", p:46900, t:"",            e:"cateye",     m:"Acetato negro · cristal gris", d:"Ovalado cat-eye de acetato negro, liviano y chico. Cristal gris para todos los días."}
+    {id:"cannes", b:"Maybach",  n:"Cannes",  f:"0912", p:58900, t:"Más vendido", e:"cuadrado",   m:"Metal dorado · cristal gris", d:"Cuadrado de metal dorado con aro negro y patillas acanaladas. Cristal gris oscuro."},
+    {id:"milano", b:"Gucci",  n:"Milano",  f:"0921", p:56900, t:"Doble puente", e:"aviador",   m:"Metal dorado · cristal degradé", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal degradé gris."},
+    {id:"positano", b:"Miu Miu",n:"Positano",f:"0895", p:56900, t:"Nuevo",       e:"geometrico", m:"Metal dorado · cristal azul-ámbar", d:"Octogonal de metal dorado con patillas color marfil. Cristal azul que baja a ámbar."},
+    {id:"siena", b:"Gucci",   n:"Siena",   f:"0923", p:54900, t:"",            e:"aviador",    m:"Carey y metal · cristal marrón", d:"Doble puente con frente de carey rosado y metal dorado. Cristal marrón degradé."},
+    {id:"marbella", b:"Louis Vuitton",n:"Marbella",f:"0918", p:54900, t:"Metal",       e:"rectangular",m:"Metal plateado · cristal gris", d:"Rectangular de metal plateado con barra superior. Cristal gris liso, sobrio y elegante."},
+    {id:"mykonos", b:"Saint Laurent", n:"Mykonos", f:"0885", p:52900, t:"Sin aro",     e:"geometrico", m:"Sin aro · cristal azul degradé", d:"Cristal al aire en azul degradé, sin aro, con patillas negras anchas y detalle plateado."},
+    {id:"amalfi", b:"Maybach",  n:"Amalfi",  f:"0898", p:52900, t:"",            e:"redondo",    m:"Acetato chocolate · cristal marrón", d:"Ovalado de acetato chocolate con puente dorado. Cristal marrón degradé."},
+    {id:"riviera", b:"Philipp Plein", n:"Riviera", f:"0887", p:52900, t:"Oversize",    e:"cuadrado",   m:"Acetato negro · cristal degradé", d:"Cuadrado grande de acetato negro con puente plano. Cubre bien del sol y del viento."},
+    {id:"capri", b:"Prada",   n:"Capri",   f:"0902", p:49900, t:"",            e:"redondo",    m:"Metal dorado · cristal rosado", d:"Redondo de metal dorado con patillas nude. Cristal rosado degradé, delicado."},
+    {id:"monaco", b:"Dolce & Gabbana",  n:"Mónaco",  f:"0907", p:49900, t:"",            e:"cuadrado",   m:"Acetato negro · cristal degradé", d:"Oversize de acetato negro con borde dorado y detalle metálico en la patilla."},
+    {id:"ibiza", b:"Burberry",   n:"Ibiza",   f:"0891", p:49900, t:"Máscara",     e:"rectangular",m:"Acetato negro mate · cristal único", d:"Cristal único tipo máscara, en acetato negro mate. Mucha presencia, estilo deportivo."},
+    {id:"tulum", b:"Chanel",   n:"Tulum",   f:"0916", p:46900, t:"",            e:"cateye",     m:"Acetato negro · cristal gris", d:"Ovalado cat-eye de acetato negro, liviano y chico. Cristal gris para todos los días."}
   ];
   var ESTILOS = [["todos","Todos"],["cuadrado","Cuadrados"],["aviador","Aviador"],["redondo","Redondos"],["rectangular","Rectangulares"],["geometrico","Geométricos"],["cateye","Cat-eye"]];
   /* ======================================================================== */
@@ -207,15 +208,15 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     $("#count").textContent = l.length + (l.length===1 ? " MODELO" : " MODELOS");
     $("#grid").innerHTML = l.map(function(x){
       return '<button class="card" type="button" data-id="'+x.id+'" aria-label="Ver '+x.n+'">'+
-        '<div class="ph"><img src="'+img(x.f,1)+'" alt="Lentes '+x.n+'" loading="lazy" width="600" height="600">'+(x.t?'<span class="tag">'+x.t+'</span>':'')+'</div>'+
-        '<div class="info"><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span><span class="pr">'+fmt(x.p)+'</span></div></button>';
+        '<div class="ph"><img src="'+img(x.f,1)+'" alt="Lentes '+x.n+' de '+x.b+'" loading="lazy" width="600" height="600">'+(x.t?'<span class="tag">'+x.t+'</span>':'')+'</div>'+
+        '<div class="info"><span class="bd">'+x.b+'</span><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span><span class="pr">'+fmt(x.p)+'</span></div></button>';
     }).join("");
     document.querySelectorAll(".card").forEach(function(c){ c.onclick = function(){ abrir(c.dataset.id); }; });
   }
   var dlg = $("#vz");
   function abrir(id){
     var x = LENTES.filter(function(l){return l.id===id})[0]; if(!x) return;
-    $("#vNm").textContent = x.n; $("#vPr").textContent = fmt(x.p); $("#vDt").textContent = x.d;
+    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vPr").textContent = fmt(x.p); $("#vDt").textContent = x.d;
     $("#vSp").innerHTML = x.m.split(" · ").map(function(s){return "<span>"+s+"</span>"}).join("");
     function ver(i){
       $("#vImg").src = img(x.f,i); $("#vImg").alt = "Lentes " + x.n + ", foto " + i;
@@ -224,7 +225,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     $("#vThumbs").innerHTML = [1,2,3].map(function(i){return '<button type="button" data-i="'+i+'" aria-label="Foto '+i+'"><img src="'+img(x.f,i)+'" alt=""></button>'}).join("");
     document.querySelectorAll("#vThumbs button").forEach(function(b){ b.onclick = function(){ ver(b.dataset.i); }; });
     ver(1);
-    $("#vWa").href = wa("Hola! Me gustaron los " + x.n + " (" + fmt(x.p) + ") del catálogo. ¿Los tienen disponibles?");
+    $("#vWa").href = wa("Hola! Me gustaron los " + x.n + " de " + x.b + " (" + fmt(x.p) + ") del catálogo. ¿Los tienen disponibles?");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     history.replaceState(null, "", "#" + id);
   }
