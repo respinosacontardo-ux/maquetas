@@ -59,7 +59,7 @@
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'
   };
   function ico(k, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"' + (w ? ' width="' + w + '"' : "") + ">" + IC[k] + "</svg>"; }
-  var TRUST = [["camion", "Envío gratis", "Desde " + ars(P.envioGratisDesde) + " a todo el país"], ["pin", "Córdoba, Argentina", "Showroom con cita en Nueva Córdoba"], ["escudo", "Garantía de " + P.garantiaMeses + " meses", "En bisagras y armazón"], ["estuche", "Estuche incluido", "Con cada par, sin costo extra"], ["tarjeta", P.cuotasSinInteres + " cuotas sin interés", Math.round(P.descTransferencia * 100) + " % off por transferencia"]];
+  var TRUST = [["camion", "Envío gratis", "Desde " + ars(P.envioGratisDesde) + " a todo el país"], ["pin", "Córdoba, Argentina", "Showroom con cita en Nueva Córdoba"], ["escudo", "Revisados uno por uno", "Antes de cada entrega"], ["estuche", "Estuche incluido", "Con cada par, sin costo extra"], ["tarjeta", P.cuotasSinInteres + " cuotas sin interés", Math.round(P.descTransferencia * 100) + " % off por transferencia"]];
   $("#trust").innerHTML = TRUST.map(function (t) { return '<div class="it">' + ico(t[0]) + "<div><b>" + esc(t[1]) + "</b><span>" + esc(t[2]) + "</span></div></div>"; }).join("");
 
   /* ---------- Comprá por forma ---------- */
@@ -155,7 +155,7 @@
     $$("#vThumbs button").forEach(function (b, k) { b.onclick = function () { verFoto(k); }; });
     verFoto(0);
     pintarAcc(p);
-    $("#vTrio").innerHTML = ["Envío gratis desde " + ars(P.envioGratisDesde), "Desde Córdoba, Argentina", "Garantía " + P.garantiaMeses + " meses"].map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
+    $("#vTrio").innerHTML = ["Envío gratis desde " + ars(P.envioGratisDesde), "Desde Córdoba, Argentina", "Con su estuche"].map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
     var adv = $("#vAdv"); adv.href = wa("Hola Trópico! Estoy mirando los " + p.nombre + " y quiero que me ayuden a elegir."); adv.target = "_blank"; adv.rel = "noopener";
     var otros = PROD.filter(function (x) { return x.id !== id && x.forma !== p.forma; }).slice(0, 2);
     $("#vPair").innerHTML = otros.map(function (x) { return '<button type="button" data-otro="' + x.id + '"><img src="' + img(x.fotos[0]) + '" alt=""><b style="font-weight:500">' + esc(x.nombre) + "</b><span style='color:var(--iron)'>" + ars(x.precio) + "</span></button>"; }).join("");
@@ -169,7 +169,7 @@
       "<details open><summary>Qué incluye</summary><div class='in'><p>Los lentes con su estuche. Los revisamos uno por uno antes de despacharlos.</p></div></details>" +
       "<details><summary>El cristal</summary><div class='in'><p>" + esc(CRISTAL_TXT[p.cristal] || "") + "</p><p>Con filtro UV400: bloquea los rayos UVA y UVB.</p></div></details>" +
       "<details><summary>Materiales</summary><div class='in'><p>" + (esMetal(p) ? "Frente de metal " + (p.armazon === "oro" ? "dorado" : "plateado") + " con plaquetas regulables." : "Acetato pulido con bisagras metálicas.") + "</p></div></details>" +
-      "<details><summary>Envíos y garantía</summary><div class='in'><p>Despachamos desde Córdoba, Argentina, en 24 h hábiles y con seguimiento. Envío gratis desde " + ars(P.envioGratisDesde) + ". " + P.garantiaMeses + " meses de garantía en bisagras y armazón.</p></div></details>";
+      "<details><summary>Envíos</summary><div class='in'><p>Despachamos desde Córdoba, Argentina, en 24 h hábiles y con seguimiento. Envío gratis desde " + ars(P.envioGratisDesde) + ".</p></div></details>";
   }
   function cerrarVisor() {
     viewer.classList.remove("on"); viewer.setAttribute("aria-hidden", "true"); document.body.classList.remove("lock");
@@ -302,7 +302,7 @@
   $("#specs").innerHTML = SPECS.map(function (s) { return '<div class="spec"><dt>' + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "<small>" + esc(s[2]) + "</small></dd></div>"; }).join("");
   $("#craftImg").src = img("0912-3");
   $("#craftBtn").onclick = function () { abrirVisor("cannes"); };
-  var BOX = [["estuche", "Estuche incluido", "Cada par viaja y se guarda en su estuche"], ["escudo", "Revisados uno por uno", "Bisagras, cristales y alineación antes de enviar"], ["camion", "Envío a todo el país", "Con seguimiento, gratis desde " + ars(P.envioGratisDesde)], ["tarjetaG", "Garantía de " + P.garantiaMeses + " meses", "En bisagras y armazón"]];
+  var BOX = [["estuche", "Estuche incluido", "Cada par viaja y se guarda en su estuche"], ["escudo", "Revisados uno por uno", "Bisagras, cristales y alineación antes de enviar"], ["camion", "Envío a todo el país", "Con seguimiento, gratis desde " + ars(P.envioGratisDesde)], ["tarjetaG", "Atención por WhatsApp", "Te ayudamos a elegir antes y después de comprar"]];
   $("#box").innerHTML = BOX.map(function (b) { return '<div class="rv">' + ico(b[0]) + "<b>" + esc(b[1]) + "</b><span>" + esc(b[2]) + "</span></div>"; }).join("");
 
   /* ---------- Preguntas frecuentes ---------- */
@@ -312,7 +312,7 @@
     ["¿Cómo sé si me quedan bien?", "Mirá las fotos de cada modelo o hacé la guía \"Tu lente ideal\". Si tenés dudas, escribinos por WhatsApp y te mandamos más fotos o un video.", ["tamaño", "medida", "talle", "queda", "grande", "chico", "cara"]],
     ["¿Hacen envíos a todo el país?", "Sí. Despachamos en 24 h hábiles con seguimiento: en Córdoba llega en 24 a 48 h y al resto del país en 3 a 6 días hábiles. Gratis desde " + ars(P.envioGratisDesde) + ".", ["envio", "envío", "mandan", "llega", "demora", "tarda", "correo", "provincia"]],
     ["¿Cómo pago?", "Con tarjeta de crédito en " + P.cuotasSinInteres + " cuotas sin interés, débito, Mercado Pago o transferencia con " + Math.round(P.descTransferencia * 100) + " % de descuento. Te pasamos el link de pago por WhatsApp.", ["pago", "pagar", "cuota", "tarjeta", "transfer", "mercado", "descuento", "efectivo"]],
-    ["¿Tienen garantía?", "Sí, todos tienen " + P.garantiaMeses + " meses de garantía en bisagras y armazón. Si tenés cualquier problema con tu par, escribinos por WhatsApp y lo resolvemos.", ["garant", "rompe", "roto", "falla", "cambio", "cambiar"]],
+    ["¿Los revisan antes de entregarlos?", "Sí, revisamos cada par uno por uno: bisagras, cristales y alineación. Si tenés cualquier consulta con tu par, escribinos por WhatsApp.", ["revis", "rompe", "roto", "falla", "control"]],
     ["¿Dónde están?", "Estamos en Córdoba, Argentina. Vendemos online y despachamos a todo el país; si estás en Córdoba, podés verlos en el showroom de Nueva Córdoba con cita previa.", ["donde", "dónde", "ubic", "cordoba", "córdoba", "local", "showroom", "retiro", "retirar"]],
     ["¿Se pueden graduar?", "Los modelos de acetato admiten cristales recetados en cualquier óptica. Si querés, te recomendamos una en tu ciudad.", ["gradu", "receta", "aumento", "optica", "óptica", "miopia"]]
   ];
@@ -485,7 +485,7 @@
   function sistema() {
     return "Sos la asistente virtual de " + N.nombre + ", tienda online de lentes de sol con base en " + N.ciudad + ", Argentina. Hablás en español rioplatense con voseo, cálida, con buen gusto y breve (máximo 3 oraciones). " +
       N.horario + ". " + N.extra + ".\nModelos (precios en pesos):\n" + PROD.map(function (p) { return "- " + p.nombre + " (" + FORMAS[p.forma] + "): " + p.detalle + " " + ars(p.precio) + ". Color: " + colorDe(p) + ". Viene con estuche. Ideal para caras: " + p.caras.join(", ") + "."; }).join("\n") +
-      "\nPagos: " + P.cuotasSinInteres + " cuotas sin interés, " + Math.round(P.descTransferencia * 100) + " % off por transferencia. Envío gratis desde " + ars(P.envioGratisDesde) + ". Garantía de " + P.garantiaMeses + " meses. No ofrezcas cambios ni devoluciones con plazo: si preguntan, que lo consulten por WhatsApp. Todos UV400 y todos vienen con su estuche.\nPreguntas frecuentes:\n" + FAQ.map(function (f) { return "- " + f[0] + " " + f[1]; }).join("\n") +
+      "\nPagos: " + P.cuotasSinInteres + " cuotas sin interés, " + Math.round(P.descTransferencia * 100) + " % off por transferencia. Envío gratis desde " + ars(P.envioGratisDesde) + ". No menciones ni prometas garantía; si preguntan, que lo consulten por WhatsApp. No ofrezcas cambios ni devoluciones con plazo: si preguntan, que lo consulten por WhatsApp. Todos UV400 y todos vienen con su estuche.\nPreguntas frecuentes:\n" + FAQ.map(function (f) { return "- " + f[0] + " " + f[1]; }).join("\n") +
       "\nNo hables de marcas ni de su procedencia: si preguntan, invitá a consultarlo por WhatsApp. Nunca inventes modelos, colores, precios ni stock que no estén acá. Para elegir, invitá a la guía \"Tu lente ideal\"; para comprar, a escribir por WhatsApp.";
   }
   function preguntar(q) {
