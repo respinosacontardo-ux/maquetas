@@ -89,7 +89,7 @@
       '<div class="ph"><img class="main" src="' + img(p.fotos[0]) + '" alt="Lentes ' + esc(p.nombre) + ", " + esc(colorDe(p)) + ', con su estuche" loading="lazy">' +
       '<img class="alt" src="' + img(p.fotos[1]) + '" alt="" loading="lazy">' + badges(p) +
       '<span class="v3d"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3.5" width="13" height="10" rx="2"/><circle cx="8" cy="8.5" r="2.6"/><path d="M5.5 3.5l1-2h3l1 2"/></svg>Ver 3 fotos</span></div>' +
-      '<div class="bd"><div><h3>' + esc(p.nombre) + '</h3><p class="meta">' + esc(colorDe(p)) + '</p></div><div class="price">' + ars(p.precio) + "<small>" + P.cuotasSinInteres + " × " + cuota(p.precio) + "</small></div></div>" +
+      '<div class="bd"><div><span class="marca">' + esc(p.marca || "") + '</span><h3>' + esc(p.nombre) + '</h3><p class="meta">' + esc(colorDe(p)) + '</p></div><div class="price">' + ars(p.precio) + "<small>" + P.cuotasSinInteres + " × " + cuota(p.precio) + "</small></div></div>" +
       '<div class="meta2"><span>' + FORMAS[p.forma] + " · " + (esMetal(p) ? "Metal" : "Acetato") + '</span><span class="est">' + ico("estuche", 15) + "Incluye estuche</span></div></article>";
   }
   var arranco = false;
@@ -147,7 +147,7 @@
   function abrirVisor(id) {
     var p = porId(id); vid = id; ultimoFoco = document.activeElement;
     $("#vTag").textContent = FORMAS[p.forma] + " · " + (esMetal(p) ? "Metal" : "Acetato");
-    $("#vName").textContent = p.nombre;
+    $("#vName").innerHTML = esc(p.nombre) + (p.marca ? ' <span class="marca-v">· ' + esc(p.marca) + "</span>" : "");
     $("#vPrice").innerHTML = ars(p.precio) + "<small>" + P.cuotasSinInteres + " cuotas sin interés de " + cuota(p.precio) + " · " + ars(p.precio * (1 - P.descTransferencia)) + " por transferencia</small>";
     $("#vDet").textContent = p.detalle;
     $("#vColor").textContent = colorDe(p);
@@ -160,7 +160,7 @@
     var otros = PROD.filter(function (x) { return x.id !== id && x.forma !== p.forma; }).slice(0, 2);
     $("#vPair").innerHTML = otros.map(function (x) { return '<button type="button" data-otro="' + x.id + '"><img src="' + img(x.fotos[0]) + '" alt=""><b style="font-weight:500">' + esc(x.nombre) + "</b><span style='color:var(--iron)'>" + ars(x.precio) + "</span></button>"; }).join("");
     $$("#vPair [data-otro]").forEach(function (b) { b.onclick = function () { abrirVisor(b.dataset.otro); $(".vinfo").scrollTop = 0; }; });
-    var a = $("#vWa"); a.href = wa("Hola Trópico! Quiero los " + p.nombre + " (" + colorDe(p) + ", " + ars(p.precio) + "). ¿Tienen stock?"); a.target = "_blank"; a.rel = "noopener";
+    var a = $("#vWa"); a.href = wa("Hola Trópico! Quiero los " + p.nombre + " de " + p.marca + " (" + colorDe(p) + ", " + ars(p.precio) + "). ¿Tienen stock?"); a.target = "_blank"; a.rel = "noopener";
     viewer.classList.add("on"); viewer.setAttribute("aria-hidden", "false"); document.body.classList.add("lock");
     setTimeout(function () { $("#vClose").focus(); }, 60);
   }
@@ -255,7 +255,7 @@
 
   /* Órbita 3D: los doce modelos en un anillo que gira con el scroll */
   var ring = $("#ring");
-  ring.innerHTML = PROD.map(function (p, i) { return '<button type="button" class="oi" data-ver="' + p.id + '" aria-label="Ver ' + esc(p.nombre) + '" style="transform:rotateY(' + (i * 360 / PROD.length) + 'deg) translateZ(var(--or))"><img src="' + img(p.fotos[0]) + '" alt="" loading="lazy"><span>' + esc(p.nombre) + "</span></button>"; }).join("");
+  ring.innerHTML = PROD.map(function (p, i) { return '<button type="button" class="oi" data-ver="' + p.id + '" aria-label="Ver ' + esc(p.nombre) + '" style="transform:rotateY(' + (i * 360 / PROD.length) + 'deg) translateZ(var(--or))"><img src="' + img(p.fotos[0]) + '" alt="" loading="lazy"><span>' + esc(p.nombre) + " · " + esc(p.marca || "") + "</span></button>"; }).join("");
   $$("#ring [data-ver]").forEach(function (b) { b.onclick = function () { abrirVisor(b.dataset.ver); }; });
   function orbitar(g) {
     ring.style.transform = "translateZ(calc(var(--or) * -1)) rotateX(" + (-8 + Math.sin(g / 360 * Math.PI) * 4) + "deg) rotateY(" + (-g) + "deg)";
@@ -465,7 +465,7 @@
   function local(q) {
     var n = norm(q);
     var hit = PROD.filter(function (p) { return n.indexOf(norm(p.nombre)) > -1; });
-    if (hit.length) return hit.map(function (p) { return p.nombre + ": " + p.detalle + " " + ars(p.precio) + " o " + P.cuotasSinInteres + " cuotas de " + cuota(p.precio) + ". Viene con su estuche."; }).join("\n") + "\nTocá el modelo en la colección para ver sus 3 fotos.";
+    if (hit.length) return hit.map(function (p) { return p.nombre + " (" + p.marca + "): " + p.detalle + " " + ars(p.precio) + " o " + P.cuotasSinInteres + " cuotas de " + cuota(p.precio) + ". Viene con su estuche."; }).join("\n") + "\nTocá el modelo en la colección para ver sus 3 fotos.";
     for (var i = 0; i < CARAS.length; i++) if (n.indexOf(CARAS[i][0]) > -1 || n.indexOf(norm(CARAS[i][1])) > -1) {
       var k = CARAS[i][0], r = PROD.filter(function (p) { return p.caras.indexOf(k) > -1; });
       return POR_QUE[k] + " Te recomendamos: " + r.map(function (p) { return p.nombre; }).join(", ") + ". Si querés, hacé la guía \"Tu lente ideal\" para afinar la elección.";
