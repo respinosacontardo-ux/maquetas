@@ -155,7 +155,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     </div>
     <div class="det">
       <div class="nm" id="vNm"></div>
-      <div class="pr" id="vPr"></div>
+      
       <div class="specs" id="vSp"></div>
       <p id="vDt"></p>
       <div class="list">
@@ -209,14 +209,14 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     $("#grid").innerHTML = l.map(function(x){
       return '<button class="card" type="button" data-id="'+x.id+'" aria-label="Ver '+x.n+'">'+
         '<div class="ph"><img src="'+img(x.f,1)+'" alt="Lentes '+x.n+' de '+x.b+'" loading="lazy" width="600" height="600">'+(x.t?'<span class="tag">'+x.t+'</span>':'')+'</div>'+
-        '<div class="info"><span class="bd">'+x.b+'</span><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span><span class="pr">'+fmt(x.p)+'</span></div></button>';
+        '<div class="info"><span class="bd">'+x.b+'</span><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span></div></button>';
     }).join("");
     document.querySelectorAll(".card").forEach(function(c){ c.onclick = function(){ abrir(c.dataset.id); }; });
   }
   var dlg = $("#vz");
   function abrir(id){
     var x = LENTES.filter(function(l){return l.id===id})[0]; if(!x) return;
-    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vPr").textContent = fmt(x.p); $("#vDt").textContent = x.d;
+    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vDt").textContent = x.d;
     $("#vSp").innerHTML = x.m.split(" · ").map(function(s){return "<span>"+s+"</span>"}).join("");
     function ver(i){
       $("#vImg").src = img(x.f,i); $("#vImg").alt = "Lentes " + x.n + ", foto " + i;
@@ -225,7 +225,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     $("#vThumbs").innerHTML = [1,2,3].map(function(i){return '<button type="button" data-i="'+i+'" aria-label="Foto '+i+'"><img src="'+img(x.f,i)+'" alt=""></button>'}).join("");
     document.querySelectorAll("#vThumbs button").forEach(function(b){ b.onclick = function(){ ver(b.dataset.i); }; });
     ver(1);
-    $("#vWa").href = wa("Hola! Me gustaron los " + x.n + " de " + x.b + " (" + fmt(x.p) + ") del catálogo. ¿Los tienen disponibles?");
+    $("#vWa").href = wa("Hola! Me gustaron los " + x.n + " de " + x.b + " del catálogo. ¿Los tienen disponibles?");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
     history.replaceState(null, "", "#" + id);
   }
