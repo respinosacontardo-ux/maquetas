@@ -103,7 +103,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
 .vz{background:var(--p);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr;max-height:calc(100dvh - 24px);overflow-y:auto;margin:12px}
 @media(min-width:820px){.vz{grid-template-columns:1.1fr 1fr}}
 .gal{position:relative;background:#fff}
-.gal .main{aspect-ratio:1/1;width:100%;object-fit:cover}
+.gal .main{aspect-ratio:3/4;width:100%;max-height:72dvh;object-fit:contain;background:#fff}
 .thumbs{display:flex;gap:8px;padding:10px;background:#fff}
 .thumbs button{width:62px;height:62px;border-radius:10px;overflow:hidden;border:2px solid transparent;flex:none}
 .thumbs button[aria-current=true]{border-color:var(--g)}
@@ -191,8 +191,8 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   /* ====== Datos del catálogo: cambiá acá precios, nombres o etiquetas ====== */
   var WA = "5493516069281";
   var LENTES = [
-    {id:"milano", p:57000, b:"Gucci", n:"Milano", f:"0921", k:6, t:"Más vendido", e:"aviador", m:"Metal dorado · cristal gris", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal gris."},
-    {id:"siena", p:56000, b:"Gucci", n:"Siena", f:"0923", k:7, t:"", e:"aviador", m:"Carey rosado y metal · cristal degradé", d:"Doble puente con frente de carey rosado y metal dorado. Cristal degradé marrón."},
+    {id:"milano", p:57000, b:"Gucci", n:"Milano", f:"m21", k:3, t:"Más vendido", e:"aviador", m:"Metal dorado · cristal gris", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal gris."},
+    {id:"siena", p:56000, b:"Gucci", n:"Siena", f:"s23", k:4, t:"", e:"aviador", m:"Carey rosado y metal · cristal degradé", d:"Doble puente con frente de carey rosado y metal dorado. Cristal degradé marrón."},
     {id:"cerdena", p:62000, b:"Gucci", n:"Cerdeña", f:"n22", k:4, t:"Nuevo", e:"aviador", m:"Metal dorado y aro rosado · cristal rosa", d:"Doble puente dorado con aro rosado y patillas a rayas. Cristal rosa degradé."},
     {id:"florencia", p:62000, b:"Gucci", n:"Florencia", f:"n06", k:7, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal gris", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal gris."},
     {id:"roma", p:62000, b:"Gucci", n:"Roma", f:"n07", k:5, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal verde", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal verde clásico."},
