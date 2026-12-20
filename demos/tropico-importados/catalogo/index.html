@@ -84,7 +84,8 @@ header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .gh{min-height:72px}
 .gemb{display:flex;align-items:center;gap:12px;min-width:0}
-.glogo.sm{height:46px;max-width:64px;flex:none}
+.glogo.sm{height:44px;max-width:58px;flex:none}
+.gemb .ghm,.gemb .ghm.lg{font-size:clamp(17px,5vw,30px)!important;letter-spacing:.12em!important}
 .mq img{height:22px;width:auto;filter:brightness(0) invert(1);opacity:.92}
 .mq img.orig{filter:none;opacity:1}
 
@@ -302,7 +303,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   };
 
   /* Logos con emblema: se muestra el emblema chico y al lado el nombre */
-  var EMB = {"Gucci":1,"Maybach":1,"Burberry":1,"Louis Vuitton":1,"Dolce & Gabbana":1};
+  var EMB = {"Gucci":1,"Maybach":1,"Burberry":1,"Louis Vuitton":1};
   function marcas(){ var v=[]; LENTES.forEach(function(l){ if(v.indexOf(l.b)<0) v.push(l.b); }); return v; }
   function chips(){
     $("#chips").innerHTML = ["todos"].concat(marcas()).map(function(m){
