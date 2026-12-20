@@ -328,7 +328,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     {id:"oporto", g:"u", p:48000, b:"Ray-Ban", n:"Oporto", f:"n21", k:4, t:"Nuevo", e:"redondo", m:"Metal dorado y aro negro · cristal negro", d:"Redondo de metal dorado con aro negro. Cristal negro, un clásico."},
     {id:"ibiza", g:"u", p:50000, b:"Burberry", n:"Ibiza", f:"0891", k:3, t:"Máscara", e:"mascara", m:"Acetato negro mate · cristal único", d:"Cristal único tipo máscara, en acetato negro mate. Mucha presencia, estilo deportivo."},
     {id:"toscana", g:"u", p:52000, b:"Burberry", n:"Toscana", f:"n04", k:4, t:"Nuevo", e:"mascara", m:"Carey · cristal marrón claro", d:"Cristal único tipo máscara en carey, con la marca en la patilla dorada. Cristal marrón claro."},
-    {id:"nuevayork", g:"h", p:55000, b:"Tom Ford", n:"Nueva York", f:"n17", k:4, t:"Nuevo", e:"geometrico", m:"Metal y acetato negro · cristal gris", d:"Hexagonal de metal negro con patillas anchas y la marca en relieve. Cristal gris degradé."},
+    {id:"nuevayork", g:"h", p:55000, b:"Tom Ford", n:"Nueva York", f:"n17", k:3, t:"Nuevo", e:"geometrico", m:"Metal y acetato negro · cristal gris", d:"Hexagonal de metal negro con patillas anchas y la marca en relieve. Cristal gris degradé."},
     {id:"santorini", g:"u", p:53000, b:"Celine", n:"Santorini", f:"n03", k:4, t:"Nuevo", e:"geometrico", m:"Metal plateado y celeste · cristal celeste", d:"Hexagonal de metal plateado con aro celeste transparente. Cristal celeste, fresco y liviano."},
     {id:"marbella", g:"h", p:56000, b:"Louis Vuitton", n:"Marbella", f:"0918", k:3, t:"Metal", e:"rectangular", m:"Metal plateado · cristal gris", d:"Rectangular de metal plateado con barra superior. Cristal gris liso, sobrio y elegante."},
     {id:"mykonos", g:"m", p:50000, b:"Saint Laurent", n:"Mykonos", f:"0885", k:3, t:"Sin aro", e:"geometrico", m:"Sin aro · cristal azul degradé", d:"Cristal al aire en azul degradé, sin aro, con patillas negras anchas y detalle plateado."},
@@ -442,11 +442,12 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     document.querySelectorAll("#vThumbs button").forEach(function(b){ b.onclick = function(){ ver(b.dataset.i); }; });
     ver(1);
     if (!dlg.open){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
+    var nv=document.getElementById("nieve"); if (nv && nv.parentNode!==dlg) dlg.appendChild(nv);
     document.documentElement.classList.add("abierto");
     document.querySelector(".vz").scrollTop = 0;
     if (!desdeHistorial){ if (history.state && history.state.modelo) history.replaceState({modelo:id}, "", "#" + id); else history.pushState({modelo:id}, "", "#" + id); }
   }
-  function ocultar(){ if (dlg.open){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); } document.documentElement.classList.remove("abierto"); }
+  function ocultar(){ var nv=document.getElementById("nieve"); if (nv && nv.parentNode!==document.body) document.body.appendChild(nv); if (dlg.open){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); } document.documentElement.classList.remove("abierto"); }
   /* Cerrar = volver atrás en el historial, así también funciona el botón Atrás del celular */
   function cerrar(){ if (history.state && history.state.modelo) history.back(); else { ocultar(); history.replaceState(null, "", location.pathname + location.search); } }
   window.addEventListener("popstate", function(e){ if (e.state && e.state.modelo) abrir(e.state.modelo, true); else ocultar(); });
