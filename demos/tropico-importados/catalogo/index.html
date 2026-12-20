@@ -8,7 +8,7 @@
 <meta property="og:title" content="Catálogo · Trópico Importados">
 <meta property="og:description" content="Lentes de sol importados, elegidos uno por uno. Mirá todos los modelos.">
 <meta property="og:image" content="https://respinosacontardo-ux.github.io/maquetas/demos/tropico-importados/img/0912-1.jpg">
-<meta name="theme-color" content="#0d3b2e">
+<meta name="theme-color" content="#1a120b">
 <link rel="icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,9 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
 /* Cabecera */
-header{background:var(--g);color:var(--c);padding:28px 0 26px}
+header{position:relative;color:var(--c);padding:28px 0 30px;background:#1a120b url(fondo.jpg) right center/cover no-repeat;isolation:isolate}
+header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,10,7,.86) 0%,rgba(14,10,7,.62) 45%,rgba(14,10,7,.12) 100%)}
+@media(max-width:700px){header{background-position:72% center}header:before{background:linear-gradient(180deg,rgba(14,10,7,.55) 0%,rgba(14,10,7,.78) 100%)}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .mark{display:grid;justify-items:start;line-height:1}
 .w{font:400 34px/1 'Archivo Black',sans-serif;white-space:nowrap;letter-spacing:-.01em}
@@ -37,9 +39,17 @@ header{background:var(--g);color:var(--c);padding:28px 0 26px}
 .intro{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .intro h1{font:600 clamp(26px,5vw,40px)/1.08 Inter,sans-serif;letter-spacing:-.02em;max-width:16ch}
 .intro h1 em{font-style:normal;color:#f3b08f}
+.intro h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .perks{display:flex;gap:8px;flex-wrap:wrap}
-.perks span{font-size:13px;border:1px solid rgba(246,241,232,.28);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.perks span{font-size:13px;border:1px solid rgba(246,241,232,.35);background:rgba(14,10,7,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;white-space:nowrap}
 
+/* Marcas deslizándose */
+.marcas{background:#0e0a07;color:var(--c);overflow:hidden;border-top:1px solid rgba(246,241,232,.12);padding:13px 0}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font:400 15px/1 'Archivo Black',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:22px;opacity:.92}
+.mq span:after{content:'✦';font-size:10px;color:var(--o);letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{animation:none}}
 /* Filtros */
 .bar{position:sticky;top:0;z-index:5;background:rgba(246,241,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
@@ -130,6 +140,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     </div>
   </div>
 </header>
+<div class="marcas" aria-hidden="true"><div class="mq" id="mq"></div></div>
 
 <div class="bar"><div class="wrap"><div class="chips" id="chips" role="toolbar" aria-label="Filtrar por marca"></div></div></div>
 
@@ -162,6 +173,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     </div>
     <div class="det">
       <div class="nm" id="vNm"></div>
+      <div class="pr" id="vPr"></div>
       
       <div class="specs" id="vSp"></div>
       <p id="vDt"></p>
@@ -179,40 +191,40 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   /* ====== Datos del catálogo: cambiá acá precios, nombres o etiquetas ====== */
   var WA = "5493516069281";
   var LENTES = [
-    {id:"milano", b:"Gucci", n:"Milano", f:"0921", k:6, t:"Más vendido", e:"aviador", m:"Metal dorado · cristal gris", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal gris."},
-    {id:"siena", b:"Gucci", n:"Siena", f:"0923", k:7, t:"", e:"aviador", m:"Carey rosado y metal · cristal degradé", d:"Doble puente con frente de carey rosado y metal dorado. Cristal degradé marrón."},
-    {id:"cerdena", b:"Gucci", n:"Cerdeña", f:"n22", k:4, t:"Nuevo", e:"aviador", m:"Metal dorado y aro rosado · cristal rosa", d:"Doble puente dorado con aro rosado y patillas a rayas. Cristal rosa degradé."},
-    {id:"florencia", b:"Gucci", n:"Florencia", f:"n06", k:7, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal gris", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal gris."},
-    {id:"roma", b:"Gucci", n:"Roma", f:"n07", k:5, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal verde", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal verde clásico."},
-    {id:"capri", b:"Prada", n:"Capri", f:"0902", k:3, t:"", e:"redondo", m:"Metal dorado · cristal rosado", d:"Redondo de metal dorado con patillas nude. Cristal rosado degradé, delicado."},
-    {id:"verona", b:"Prada", n:"Verona", f:"n05", k:5, t:"Nuevo", e:"aviador", m:"Metal plateado · cristal gris", d:"Aviador de metal plateado con doble puente y patillas grabadas. Cristal gris degradé."},
-    {id:"niza", b:"Prada", n:"Niza", f:"n08", k:3, t:"Sin aro", e:"geometrico", m:"Sin aro · cristal rosa-gris", d:"Cristal al aire en gris que baja a rosa, con patillas negras y el logo triangular."},
-    {id:"cannes", b:"Maybach", n:"Cannes", f:"0912", k:3, t:"", e:"cuadrado", m:"Metal dorado · cristal gris", d:"Cuadrado de metal dorado con aro negro y patillas acanaladas. Cristal gris oscuro."},
-    {id:"amalfi", b:"Maybach", n:"Amalfi", f:"0898", k:3, t:"", e:"redondo", m:"Acetato chocolate · cristal marrón", d:"Ovalado de acetato chocolate con puente dorado. Cristal marrón degradé."},
-    {id:"zurich", b:"Maybach", n:"Zúrich", f:"n11", k:4, t:"Nuevo", e:"cuadrado", m:"Metal plateado · cristal negro", d:"Cuadrado de metal plateado con aro negro y el emblema en la bisagra. Cristal negro."},
-    {id:"marrakech", b:"Maybach", n:"Marrakech", f:"n12", k:4, t:"Nuevo", e:"cuadrado", m:"Metal dorado y bordó · cristal ámbar", d:"Cuadrado de metal dorado con aro bordó y el emblema en la bisagra. Cristal ámbar degradé."},
-    {id:"montecarlo", b:"Maybach", n:"Montecarlo", f:"n16", k:4, t:"Nuevo", e:"aviador", m:"Acetato negro · cristal verde", d:"Aviador de acetato negro con barra metálica y patillas verdes. Cristal verde degradé."},
-    {id:"dubai", b:"Cartier", n:"Dubái", f:"n09", k:5, t:"Nuevo", e:"aviador", m:"Metal dorado · cristal gris-amarillo", d:"Aviador de metal dorado con patillas trabajadas. Cristal que pasa de gris a amarillo."},
-    {id:"ginebra", b:"Cartier", n:"Ginebra", f:"n10", k:4, t:"Nuevo", e:"aviador", m:"Metal plateado · cristal gris", d:"Aviador de metal plateado con patillas trabajadas. Cristal gris degradé."},
-    {id:"londres", b:"Cartier", n:"Londres", f:"n15", k:4, t:"Nuevo", e:"aviador", m:"Metal negro · cristal gris", d:"Aviador de metal negro con patillas trabajadas. Cristal gris degradé."},
-    {id:"paris", b:"Cartier", n:"París", f:"n14", k:5, t:"Madera", e:"rectangular", m:"Metal dorado y madera · cristal gris", d:"Rectangular de metal dorado con patillas de madera y el logo grabado. Cristal gris degradé."},
-    {id:"monaco", b:"Dolce & Gabbana", n:"Mónaco", f:"0907", k:3, t:"", e:"cuadrado", m:"Acetato negro · cristal degradé", d:"Oversize de acetato negro con borde dorado y detalle metálico en la patilla."},
-    {id:"palermo", b:"Dolce & Gabbana", n:"Palermo", f:"n02", k:3, t:"Máscara", e:"mascara", m:"Acetato negro · cristal gris", d:"Cristal único tipo máscara en acetato negro, con el logo DG en la patilla. Cristal gris degradé."},
-    {id:"sicilia", b:"Dolce & Gabbana", n:"Sicilia", f:"n18", k:4, t:"Máscara", e:"mascara", m:"Carey · cristal marrón", d:"Cristal único tipo máscara en carey, con el logo DG dorado. Cristal marrón."},
-    {id:"napoles", b:"Dolce & Gabbana", n:"Nápoles", f:"n19", k:5, t:"Máscara", e:"mascara", m:"Acetato bordó · cristal marrón", d:"Cristal único tipo máscara en acetato bordó, con el logo DG dorado. Cristal marrón degradé."},
-    {id:"positano", b:"Miu Miu", n:"Positano", f:"0895", k:3, t:"", e:"geometrico", m:"Metal dorado · cristal azul-ámbar", d:"Octogonal de metal dorado con patillas color marfil. Cristal azul que baja a ámbar."},
-    {id:"portofino", b:"Miu Miu", n:"Portofino", f:"n01", k:3, t:"Nuevo", e:"geometrico", m:"Metal gris · cristal gris", d:"Hexagonal de metal gris oscuro con el logo grande en la patilla. Cristal gris degradé."},
-    {id:"bali", b:"Miu Miu", n:"Bali", f:"n13", k:4, t:"Nuevo", e:"cuadrado", m:"Acetato negro marmolado · cristal degradé", d:"Acetato negro con patillas marmoladas en azul y el logo plateado. Cristal gris que baja a ámbar."},
-    {id:"lisboa", b:"Ray-Ban", n:"Lisboa", f:"n20", k:5, t:"Nuevo", e:"redondo", m:"Metal dorado y aro negro · cristal lila", d:"Redondo de metal dorado con aro negro. Cristal lila, liviano y con onda."},
-    {id:"oporto", b:"Ray-Ban", n:"Oporto", f:"n21", k:4, t:"Nuevo", e:"redondo", m:"Metal dorado y aro negro · cristal negro", d:"Redondo de metal dorado con aro negro. Cristal negro, un clásico."},
-    {id:"ibiza", b:"Burberry", n:"Ibiza", f:"0891", k:3, t:"Máscara", e:"mascara", m:"Acetato negro mate · cristal único", d:"Cristal único tipo máscara, en acetato negro mate. Mucha presencia, estilo deportivo."},
-    {id:"toscana", b:"Burberry", n:"Toscana", f:"n04", k:4, t:"Nuevo", e:"mascara", m:"Carey · cristal marrón claro", d:"Cristal único tipo máscara en carey, con la marca en la patilla dorada. Cristal marrón claro."},
-    {id:"nuevayork", b:"Tom Ford", n:"Nueva York", f:"n17", k:4, t:"Nuevo", e:"geometrico", m:"Metal y acetato negro · cristal gris", d:"Hexagonal de metal negro con patillas anchas y la marca en relieve. Cristal gris degradé."},
-    {id:"santorini", b:"Celine", n:"Santorini", f:"n03", k:4, t:"Nuevo", e:"geometrico", m:"Metal plateado y celeste · cristal celeste", d:"Hexagonal de metal plateado con aro celeste transparente. Cristal celeste, fresco y liviano."},
-    {id:"marbella", b:"Louis Vuitton", n:"Marbella", f:"0918", k:3, t:"Metal", e:"rectangular", m:"Metal plateado · cristal gris", d:"Rectangular de metal plateado con barra superior. Cristal gris liso, sobrio y elegante."},
-    {id:"mykonos", b:"Saint Laurent", n:"Mykonos", f:"0885", k:3, t:"Sin aro", e:"geometrico", m:"Sin aro · cristal azul degradé", d:"Cristal al aire en azul degradé, sin aro, con patillas negras anchas y detalle plateado."},
-    {id:"riviera", b:"Philipp Plein", n:"Riviera", f:"0887", k:3, t:"Oversize", e:"cuadrado", m:"Acetato negro · cristal degradé", d:"Cuadrado grande de acetato negro con puente plano. Cubre bien del sol y del viento."},
-    {id:"tulum", b:"Chanel", n:"Tulum", f:"0916", k:3, t:"", e:"cateye", m:"Acetato negro · cristal gris", d:"Ovalado cat-eye de acetato negro, liviano y chico. Cristal gris para todos los días."}
+    {id:"milano", p:57000, b:"Gucci", n:"Milano", f:"0921", k:6, t:"Más vendido", e:"aviador", m:"Metal dorado · cristal gris", d:"Doble puente dorado y negro, con patillas a rayas rojo y verde. Cristal gris."},
+    {id:"siena", p:56000, b:"Gucci", n:"Siena", f:"0923", k:7, t:"", e:"aviador", m:"Carey rosado y metal · cristal degradé", d:"Doble puente con frente de carey rosado y metal dorado. Cristal degradé marrón."},
+    {id:"cerdena", p:62000, b:"Gucci", n:"Cerdeña", f:"n22", k:4, t:"Nuevo", e:"aviador", m:"Metal dorado y aro rosado · cristal rosa", d:"Doble puente dorado con aro rosado y patillas a rayas. Cristal rosa degradé."},
+    {id:"florencia", p:62000, b:"Gucci", n:"Florencia", f:"n06", k:7, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal gris", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal gris."},
+    {id:"roma", p:62000, b:"Gucci", n:"Roma", f:"n07", k:5, t:"Nuevo", e:"rectangular", m:"Medio aro dorado · cristal verde", d:"Rectangular de medio aro en metal dorado, con el logo en la bisagra. Cristal verde clásico."},
+    {id:"capri", p:49000, b:"Prada", n:"Capri", f:"0902", k:3, t:"", e:"redondo", m:"Metal dorado · cristal rosado", d:"Redondo de metal dorado con patillas nude. Cristal rosado degradé, delicado."},
+    {id:"verona", p:54000, b:"Prada", n:"Verona", f:"n05", k:5, t:"Nuevo", e:"aviador", m:"Metal plateado · cristal gris", d:"Aviador de metal plateado con doble puente y patillas grabadas. Cristal gris degradé."},
+    {id:"niza", p:52000, b:"Prada", n:"Niza", f:"n08", k:3, t:"Sin aro", e:"geometrico", m:"Sin aro · cristal rosa-gris", d:"Cristal al aire en gris que baja a rosa, con patillas negras y el logo triangular."},
+    {id:"cannes", p:57000, b:"Maybach", n:"Cannes", f:"0912", k:3, t:"", e:"cuadrado", m:"Metal dorado · cristal gris", d:"Cuadrado de metal dorado con aro negro y patillas acanaladas. Cristal gris oscuro."},
+    {id:"amalfi", p:51000, b:"Maybach", n:"Amalfi", f:"0898", k:3, t:"", e:"redondo", m:"Acetato chocolate · cristal marrón", d:"Ovalado de acetato chocolate con puente dorado. Cristal marrón degradé."},
+    {id:"zurich", p:55000, b:"Maybach", n:"Zúrich", f:"n11", k:4, t:"Nuevo", e:"cuadrado", m:"Metal plateado · cristal negro", d:"Cuadrado de metal plateado con aro negro y el emblema en la bisagra. Cristal negro."},
+    {id:"marrakech", p:56000, b:"Maybach", n:"Marrakech", f:"n12", k:4, t:"Nuevo", e:"cuadrado", m:"Metal dorado y bordó · cristal ámbar", d:"Cuadrado de metal dorado con aro bordó y el emblema en la bisagra. Cristal ámbar degradé."},
+    {id:"montecarlo", p:53000, b:"Maybach", n:"Montecarlo", f:"n16", k:4, t:"Nuevo", e:"aviador", m:"Acetato negro · cristal verde", d:"Aviador de acetato negro con barra metálica y patillas verdes. Cristal verde degradé."},
+    {id:"dubai", p:57000, b:"Cartier", n:"Dubái", f:"n09", k:5, t:"Nuevo", e:"aviador", m:"Metal dorado · cristal gris-amarillo", d:"Aviador de metal dorado con patillas trabajadas. Cristal que pasa de gris a amarillo."},
+    {id:"ginebra", p:55000, b:"Cartier", n:"Ginebra", f:"n10", k:4, t:"Nuevo", e:"aviador", m:"Metal plateado · cristal gris", d:"Aviador de metal plateado con patillas trabajadas. Cristal gris degradé."},
+    {id:"londres", p:54000, b:"Cartier", n:"Londres", f:"n15", k:4, t:"Nuevo", e:"aviador", m:"Metal negro · cristal gris", d:"Aviador de metal negro con patillas trabajadas. Cristal gris degradé."},
+    {id:"paris", p:57000, b:"Cartier", n:"París", f:"n14", k:5, t:"Madera", e:"rectangular", m:"Metal dorado y madera · cristal gris", d:"Rectangular de metal dorado con patillas de madera y el logo grabado. Cristal gris degradé."},
+    {id:"monaco", p:51000, b:"Dolce & Gabbana", n:"Mónaco", f:"0907", k:3, t:"", e:"cuadrado", m:"Acetato negro · cristal degradé", d:"Oversize de acetato negro con borde dorado y detalle metálico en la patilla."},
+    {id:"palermo", p:52000, b:"Dolce & Gabbana", n:"Palermo", f:"n02", k:3, t:"Máscara", e:"mascara", m:"Acetato negro · cristal gris", d:"Cristal único tipo máscara en acetato negro, con el logo DG en la patilla. Cristal gris degradé."},
+    {id:"sicilia", p:53000, b:"Dolce & Gabbana", n:"Sicilia", f:"n18", k:4, t:"Máscara", e:"mascara", m:"Carey · cristal marrón", d:"Cristal único tipo máscara en carey, con el logo DG dorado. Cristal marrón."},
+    {id:"napoles", p:52000, b:"Dolce & Gabbana", n:"Nápoles", f:"n19", k:5, t:"Máscara", e:"mascara", m:"Acetato bordó · cristal marrón", d:"Cristal único tipo máscara en acetato bordó, con el logo DG dorado. Cristal marrón degradé."},
+    {id:"positano", p:54000, b:"Miu Miu", n:"Positano", f:"0895", k:3, t:"", e:"geometrico", m:"Metal dorado · cristal azul-ámbar", d:"Octogonal de metal dorado con patillas color marfil. Cristal azul que baja a ámbar."},
+    {id:"portofino", p:53000, b:"Miu Miu", n:"Portofino", f:"n01", k:3, t:"Nuevo", e:"geometrico", m:"Metal gris · cristal gris", d:"Hexagonal de metal gris oscuro con el logo grande en la patilla. Cristal gris degradé."},
+    {id:"bali", p:51000, b:"Miu Miu", n:"Bali", f:"n13", k:4, t:"Nuevo", e:"cuadrado", m:"Acetato negro marmolado · cristal degradé", d:"Acetato negro con patillas marmoladas en azul y el logo plateado. Cristal gris que baja a ámbar."},
+    {id:"lisboa", p:49000, b:"Ray-Ban", n:"Lisboa", f:"n20", k:5, t:"Nuevo", e:"redondo", m:"Metal dorado y aro negro · cristal lila", d:"Redondo de metal dorado con aro negro. Cristal lila, liviano y con onda."},
+    {id:"oporto", p:48000, b:"Ray-Ban", n:"Oporto", f:"n21", k:4, t:"Nuevo", e:"redondo", m:"Metal dorado y aro negro · cristal negro", d:"Redondo de metal dorado con aro negro. Cristal negro, un clásico."},
+    {id:"ibiza", p:50000, b:"Burberry", n:"Ibiza", f:"0891", k:3, t:"Máscara", e:"mascara", m:"Acetato negro mate · cristal único", d:"Cristal único tipo máscara, en acetato negro mate. Mucha presencia, estilo deportivo."},
+    {id:"toscana", p:52000, b:"Burberry", n:"Toscana", f:"n04", k:4, t:"Nuevo", e:"mascara", m:"Carey · cristal marrón claro", d:"Cristal único tipo máscara en carey, con la marca en la patilla dorada. Cristal marrón claro."},
+    {id:"nuevayork", p:55000, b:"Tom Ford", n:"Nueva York", f:"n17", k:4, t:"Nuevo", e:"geometrico", m:"Metal y acetato negro · cristal gris", d:"Hexagonal de metal negro con patillas anchas y la marca en relieve. Cristal gris degradé."},
+    {id:"santorini", p:53000, b:"Celine", n:"Santorini", f:"n03", k:4, t:"Nuevo", e:"geometrico", m:"Metal plateado y celeste · cristal celeste", d:"Hexagonal de metal plateado con aro celeste transparente. Cristal celeste, fresco y liviano."},
+    {id:"marbella", p:56000, b:"Louis Vuitton", n:"Marbella", f:"0918", k:3, t:"Metal", e:"rectangular", m:"Metal plateado · cristal gris", d:"Rectangular de metal plateado con barra superior. Cristal gris liso, sobrio y elegante."},
+    {id:"mykonos", p:50000, b:"Saint Laurent", n:"Mykonos", f:"0885", k:3, t:"Sin aro", e:"geometrico", m:"Sin aro · cristal azul degradé", d:"Cristal al aire en azul degradé, sin aro, con patillas negras anchas y detalle plateado."},
+    {id:"riviera", p:49000, b:"Philipp Plein", n:"Riviera", f:"0887", k:3, t:"Oversize", e:"cuadrado", m:"Acetato negro · cristal degradé", d:"Cuadrado grande de acetato negro con puente plano. Cubre bien del sol y del viento."},
+    {id:"tulum", p:47000, b:"Chanel", n:"Tulum", f:"0916", k:3, t:"", e:"cateye", m:"Acetato negro · cristal gris", d:"Ovalado cat-eye de acetato negro, liviano y chico. Cristal gris para todos los días."}
   ];
   /* Las marcas salen solas de LENTES, en el orden en que aparecen. */
   /* ======================================================================== */
@@ -237,7 +249,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   function card(x){
     return '<button class="card" type="button" data-id="'+x.id+'" aria-label="Ver '+x.n+' de '+x.b+'">'+
       '<div class="ph"><img src="'+img(x.f,1)+'" alt="Lentes '+x.n+' de '+x.b+'" loading="lazy" width="600" height="600">'+(x.t?'<span class="tag">'+x.t+'</span>':'')+'<span class="nf">'+(x.k||3)+' fotos</span></div>'+
-      '<div class="info"><span class="bd">'+x.b+'</span><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span></div></button>';
+      '<div class="info"><span class="bd">'+x.b+'</span><span class="nm">'+x.n+'</span><span class="mt">'+x.m+'</span><span class="pr">'+fmt(x.p)+'</span></div></button>';
   }
   function grid(){
     var ms = filtro==="todos" ? marcas() : [filtro];
@@ -252,7 +264,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   var dlg = $("#vz");
   function abrir(id){
     var x = LENTES.filter(function(l){return l.id===id})[0]; if(!x) return;
-    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vDt").textContent = x.d;
+    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vPr").textContent = fmt(x.p) + " · con su estuche"; $("#vDt").textContent = x.d;
     $("#vSp").innerHTML = x.m.split(" · ").map(function(s){return "<span>"+s+"</span>"}).join("");
     function ver(i){
       $("#vImg").src = img(x.f,i); $("#vImg").alt = "Lentes " + x.n + ", foto " + i;
@@ -269,6 +281,7 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
   function cerrar(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); history.replaceState(null, "", location.pathname); }
   $("#vX").onclick = cerrar;
   dlg.addEventListener("click", function(e){ if (e.target === dlg) cerrar(); });
+  var ms0 = marcas().map(function(m){return "<span>"+m+"</span>"}).join(""); $("#mq").innerHTML = ms0 + ms0 + ms0 + ms0;
   chips(); grid();
   if (location.hash.length > 1) abrir(location.hash.slice(1));
 })();
