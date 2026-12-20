@@ -92,7 +92,9 @@ header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-
 .acc[open] summary::after{content:"−"}
 .acc p{font-size:14px;line-height:1.55;margin:10px 0 0}
 .acc .specs{margin-top:10px}
-.combo{grid-column:1/-1;padding:22px 16px 30px;border-top:1px solid var(--ln)}
+.vz>*{min-width:0}
+.det{min-width:0;overflow-wrap:anywhere}
+.combo{grid-column:1/-1;min-width:0;padding:22px 16px 30px;border-top:1px solid var(--ln)}
 .combo h3{font-size:20px;margin:0 0 4px}
 .combo>p{font-size:13.5px;margin:0 0 12px;color:var(--mut,#7a6f63)}
 .crow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -171,12 +173,12 @@ footer{padding:22px 0 90px;font-size:12.5px;color:var(--mu);text-align:center}
 dialog{border:0;padding:0;margin:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:var(--p)}
 html.abierto{overflow:hidden}
 dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
-.vz{background:var(--p);display:grid;grid-template-columns:1fr;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start}
+.vz{background:var(--p);display:grid;grid-template-columns:minmax(0,1fr);height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start}
 .vbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(255,253,249,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);grid-column:1/-1}
 .vback{display:inline-flex;align-items:center;gap:8px;font:600 14px Manrope,sans-serif;padding:10px 14px;border-radius:999px;background:var(--c);min-height:44px}
 .vbar .x{position:static;box-shadow:none;background:var(--c)}
 @media(min-width:820px){.vz{max-width:1100px;margin:0 auto}}
-@media(min-width:820px){.vz{grid-template-columns:1.1fr 1fr}}
+@media(min-width:820px){.vz{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 .gal{position:relative;background:#fff}
 .gal .main{aspect-ratio:3/4;width:100%;max-height:72dvh;object-fit:contain;background:#fff}
 .thumbs{display:flex;gap:8px;padding:10px;background:#fff}
