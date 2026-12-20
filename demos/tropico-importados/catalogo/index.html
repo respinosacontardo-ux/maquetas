@@ -12,12 +12,12 @@
 <link rel="icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--g:#0d3b2e;--o:#e8642c;--c:#f6f1e8;--p:#fffdf9;--ink:#16211d;--mu:#6b716d;--ln:#e7e0d3}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--c);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--c);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
@@ -37,7 +37,8 @@ header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-
 .wa-top{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:var(--g);text-decoration:none;font-weight:600;font-size:14px;padding:11px 16px;border-radius:999px;white-space:nowrap}
 .wa-top svg{width:18px;height:18px}
 .intro{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.intro h1{font:600 clamp(26px,5vw,40px)/1.08 Inter,sans-serif;letter-spacing:-.02em;max-width:16ch}
+.intro h1{font:500 clamp(30px,5.6vw,48px)/1.04 'Bodoni Moda',serif;letter-spacing:-.01em;max-width:15ch}
+.intro h1 em{font-style:italic}
 .intro h1 em{font-style:normal;color:#f3b08f}
 .intro h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .perks{display:flex;gap:8px;flex-wrap:wrap}
@@ -46,7 +47,7 @@ header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-
 /* Marcas deslizándose */
 .marcas{background:#0e0a07;color:var(--c);overflow:hidden;border-top:1px solid rgba(246,241,232,.12);padding:13px 0}
 .mq{display:flex;width:max-content;animation:mq 38s linear infinite}
-.mq span{font:400 15px/1 'Archivo Black',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:22px;opacity:.92}
+.mq span{font:500 17px/1 'Bodoni Moda',serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:22px;opacity:.92}
 .mq span:after{content:'✦';font-size:10px;color:var(--o);letter-spacing:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mq{animation:none}}
@@ -69,22 +70,22 @@ header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-
 .card:hover .ph img{transform:scale(1.04)}
 .tag{position:absolute;left:10px;top:10px;background:var(--g);color:var(--c);font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.06em;padding:6px 8px;border-radius:6px;text-transform:uppercase}
 .info{padding:12px 14px 15px;display:grid;gap:3px}
-.nm{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.nm{font:500 20px/1.15 'Bodoni Moda',serif;letter-spacing:0}
 .br{font-weight:500;color:var(--o)}
-.bd{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}
+.bd{font:600 10.5px/1.2 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--o)}
 .mt{font-size:12.5px;color:var(--mu)}
-.pr{font:600 16px Inter;color:var(--g);margin-top:5px;letter-spacing:-.01em}
+.pr{font:700 16px Manrope,sans-serif;color:var(--g);margin-top:6px;letter-spacing:-.01em}
 
 .grupo{padding-top:22px}
-.gh{font:400 22px/1.1 'Archivo Black',sans-serif;letter-spacing:-.01em;color:var(--g);display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
-.gh span{font:400 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.gh{font:500 clamp(28px,4.4vw,38px)/1.05 'Bodoni Moda',serif;letter-spacing:.01em;padding-bottom:10px;border-bottom:1px solid var(--ln);color:var(--g);display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+.gh span{font:600 10.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .chip small{font:500 11px 'JetBrains Mono',monospace;opacity:.6;margin-left:2px}
 .nf{position:absolute;right:10px;bottom:10px;background:rgba(255,253,249,.92);color:var(--ink);font:500 10.5px/1 'JetBrains Mono',monospace;padding:5px 7px;border-radius:6px}
 .thumbs{overflow-x:auto;scrollbar-width:none}
 .thumbs::-webkit-scrollbar{display:none}
 /* Pie */
 .how{background:var(--p);border-top:1px solid var(--ln);padding:34px 0 40px}
-.how h2{font:600 22px/1.2 Inter;letter-spacing:-.02em;margin-bottom:18px}
+.how h2{font:500 30px/1.15 'Bodoni Moda',serif;letter-spacing:-.02em;margin-bottom:18px}
 .steps{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
 .st{border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;gap:6px}
@@ -98,9 +99,14 @@ footer{padding:22px 0 90px;font-size:12.5px;color:var(--mu);text-align:center}
 .fab svg{width:20px;height:20px}
 
 /* Visor */
-dialog{border:0;padding:0;max-width:min(940px,100vw);width:100%;max-height:100dvh;background:transparent}
+dialog{border:0;padding:0;margin:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:var(--p)}
+html.abierto{overflow:hidden}
 dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
-.vz{background:var(--p);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr;max-height:calc(100dvh - 24px);overflow-y:auto;margin:12px}
+.vz{background:var(--p);display:grid;grid-template-columns:1fr;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start}
+.vbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(255,253,249,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);grid-column:1/-1}
+.vback{display:inline-flex;align-items:center;gap:8px;font:600 14px Manrope,sans-serif;padding:10px 14px;border-radius:999px;background:var(--c);min-height:44px}
+.vbar .x{position:static;box-shadow:none;background:var(--c)}
+@media(min-width:820px){.vz{max-width:1100px;margin:0 auto}}
 @media(min-width:820px){.vz{grid-template-columns:1.1fr 1fr}}
 .gal{position:relative;background:#fff}
 .gal .main{aspect-ratio:3/4;width:100%;max-height:72dvh;object-fit:contain;background:#fff}
@@ -109,14 +115,15 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
 .thumbs button[aria-current=true]{border-color:var(--g)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .det{padding:22px 22px 24px;display:grid;gap:12px;align-content:start}
-.det .nm{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.det .nm{font:500 34px/1.05 'Bodoni Moda',serif;letter-spacing:0}
+.det .br{font:600 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:8px}
 .det .pr{font-size:22px;margin:0}
 .det p{color:#3d4541;font-size:15px}
 .specs{display:flex;gap:6px;flex-wrap:wrap}
 .specs span{font-size:12.5px;background:var(--c);padding:6px 10px;border-radius:999px}
 .list{display:grid;gap:8px;font-size:14px;color:#3d4541;border-top:1px solid var(--ln);padding-top:12px}
 .list div{display:flex;gap:9px;align-items:flex-start}
-.list i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--g);color:var(--c);font:600 11px/18px Inter;text-align:center;font-style:normal}
+.list i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--g);color:var(--c);font:700 11px/18px Manrope;text-align:center;font-style:normal}
 .cta{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--g);color:var(--c);text-decoration:none;font-weight:600;padding:15px 18px;border-radius:14px;min-height:50px}
 .cta svg{width:19px;height:19px}
 .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,253,249,.94);display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -166,10 +173,10 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
 
 <dialog id="vz" aria-label="Detalle del modelo">
   <div class="vz">
+    <div class="vbar"><button class="vback" id="vBack" type="button">← Volver al catálogo</button><button class="x" id="vX" type="button" aria-label="Cerrar">✕</button></div>
     <div class="gal">
       <img class="main" id="vImg" alt="">
       <div class="thumbs" id="vThumbs"></div>
-      <button class="x" id="vX" type="button" aria-label="Cerrar">×</button>
     </div>
     <div class="det">
       <div class="nm" id="vNm"></div>
@@ -262,9 +269,9 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     document.querySelectorAll(".card").forEach(function(c){ c.onclick = function(){ abrir(c.dataset.id); }; });
   }
   var dlg = $("#vz");
-  function abrir(id){
+  function abrir(id, desdeHistorial){
     var x = LENTES.filter(function(l){return l.id===id})[0]; if(!x) return;
-    $("#vNm").innerHTML = x.n + ' <span class="br">· ' + x.b + '</span>'; $("#vPr").textContent = fmt(x.p) + " · con su estuche"; $("#vDt").textContent = x.d;
+    $("#vNm").innerHTML = '<span class="br">' + x.b + '</span>' + x.n; $("#vPr").textContent = fmt(x.p) + " · con su estuche"; $("#vDt").textContent = x.d;
     $("#vSp").innerHTML = x.m.split(" · ").map(function(s){return "<span>"+s+"</span>"}).join("");
     function ver(i){
       $("#vImg").src = img(x.f,i); $("#vImg").alt = "Lentes " + x.n + ", foto " + i;
@@ -275,15 +282,20 @@ dialog::backdrop{background:rgba(10,22,18,.6);backdrop-filter:blur(3px)}
     document.querySelectorAll("#vThumbs button").forEach(function(b){ b.onclick = function(){ ver(b.dataset.i); }; });
     ver(1);
     $("#vWa").href = wa("Hola! Me gustaron los " + x.n + " de " + x.b + " del catálogo. ¿Los tienen disponibles?");
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
-    history.replaceState(null, "", "#" + id);
+    if (!dlg.open){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
+    document.documentElement.classList.add("abierto");
+    document.querySelector(".vz").scrollTop = 0;
+    if (!desdeHistorial){ if (history.state && history.state.modelo) history.replaceState({modelo:id}, "", "#" + id); else history.pushState({modelo:id}, "", "#" + id); }
   }
-  function cerrar(){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); history.replaceState(null, "", location.pathname); }
-  $("#vX").onclick = cerrar;
-  dlg.addEventListener("click", function(e){ if (e.target === dlg) cerrar(); });
+  function ocultar(){ if (dlg.open){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); } document.documentElement.classList.remove("abierto"); }
+  /* Cerrar = volver atrás en el historial, así también funciona el botón Atrás del celular */
+  function cerrar(){ if (history.state && history.state.modelo) history.back(); else { ocultar(); history.replaceState(null, "", location.pathname + location.search); } }
+  window.addEventListener("popstate", function(e){ if (e.state && e.state.modelo) abrir(e.state.modelo, true); else ocultar(); });
+  $("#vX").onclick = cerrar; $("#vBack").onclick = cerrar;
+  dlg.addEventListener("cancel", function(e){ e.preventDefault(); cerrar(); });
   var ms0 = marcas().map(function(m){return "<span>"+m+"</span>"}).join(""); $("#mq").innerHTML = ms0 + ms0 + ms0 + ms0;
   chips(); grid();
-  if (location.hash.length > 1) abrir(location.hash.slice(1));
+  if (location.hash.length > 1){ var h = location.hash.slice(1); history.replaceState(null, "", location.pathname + location.search); history.pushState({modelo:h}, "", "#" + h); abrir(h, true); }
 })();
 </script>
 </body>
